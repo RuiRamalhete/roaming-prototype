@@ -211,23 +211,11 @@ h1.heading { font-weight: 600; font-size: 24px; line-height: 30px; letter-spacin
 .plan .gb { font-weight: 600; font-size: 16px; line-height: 24px; letter-spacing: -.02em; }
 .plan .valid { font-weight: 500; font-size: 14px; line-height: 22px; letter-spacing: -.02em; color: var(--text-2); }
 .plan .price { font-weight: 600; font-size: 16px; letter-spacing: -.02em; }
-.plan .radio {
-  width: 22px; height: 22px; border-radius: 999px;
-  border: 1.75px solid rgba(33,33,33,.18);
-  background: white;
-  display: grid; place-items: center;
-  flex: none;
-  transition: border-color .2s var(--ease-out), background .2s var(--ease-out);
+.list-card:has(.plan) { transition: box-shadow .2s var(--ease-out), border-color .2s var(--ease-out); }
+.list-card:has(.plan.selected) {
+  border-color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--text);
 }
-.plan .radio svg {
-  color: white;
-  opacity: 0; transform: scale(.6);
-  transition: opacity .18s var(--ease-out), transform .22s var(--ease-out);
-}
-.plan.selected { background: linear-gradient(180deg, rgba(255,203,169,.10), rgba(255,159,159,.06)); }
-.list-card:has(.plan.selected) { border-color: var(--text); }
-.plan.selected .radio { background: var(--text); border-color: var(--text); }
-.plan.selected .radio svg { opacity: 1; transform: scale(1); }
 .plan:active { background: rgba(0,0,0,.03); }
 
 /* destination card (selected destination on Plans) */
@@ -1024,9 +1012,6 @@ function renderPlans() {
   list.innerHTML = PLANS.map((p, i) => `
     <div class="list-card">
       <div class="plan" data-i="${i}">
-        <div class="radio">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 5 5L20 7"/></svg>
-        </div>
         <div class="meta">
           <div class="gb">${p.gb}GB</div>
           <div class="valid">${p.valid}</div>
